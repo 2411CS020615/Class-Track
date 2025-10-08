@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Track</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            min-height: 100vh;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Login Section */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #dbeafe 0%, #c7d2fe 100%);
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-icon {
+            width: 60px;
+            height: 60px;
+            background: #dbeafe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .login-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            color: #6b7280;
+            font-size: 16px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 32px;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            padding: 24px 24px 0;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .card-content {
+            padding: 24px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-content h3 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .stat-content p {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .stat-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-outline:hover {
+            background: #f9fafb;
+        }
+
+        /* Enhanced Progress Bar */
+        .progress-container {
+            background: linear-gradient(to right, #dbeafe, #c7d2fe);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        .progress-header {
+            padding: 24px;
+            background: linear-gradient(to right, #dbeafe, #c7d2fe);
+        }
+
+        .progress-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+
+        .progress-content {
+            padding: 32px;
+            background: white;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .progress-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .progress-percentage {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .progress-percentage.excellent {
+            color: #10b981;
+        }
+
+        .progress-percentage.good {
+            color: #f59e0b;
+        }
+
+        .progress-percentage.poor {
+            color: #ef4444;
+        }
+
+        .progress-bar-container {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .progress-bar-bg {
+            height: 24px;
+            background: #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            transition: width 0.7s ease-out;
+        }
+
+        .progress-bar-fill.excellent {
+            background: linear-gradient(to right, #34d399, #10b981);
+        }
+
+        .progress-bar-fill.good {
+            background: linear-gradient(to right, #fbbf24, #f59e0b);
+        }
+
+        .progress-bar-fill.poor {
+            background: linear-gradient(to right, #f87171, #ef4444);
+        }
+
+        .progress-shimmer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: pulse 2s infinite;
+        }
+
+        .progress-markers {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 8px;
+        }
+
+        .progress-marker.active {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .progress-status {
+            text-align: center;
+            margin-top: 16px;
+            font-weight: 500;
+        }
+
+        .progress-status.excellent {
+            color: #10b981;
+        }
+
+        .progress-status.good {
+            color: #f59e0b;
+        }
+
+        .progress-status.poor {
+            color: #ef4444;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 16px;
+            animation: pulse 2s infinite;
+        }
+
+        .alert-danger {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            font-weight: 500;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        /* Attendance List */
+        .attendance-list {
+            margin-top: 24px;
+        }
+
+        .student-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: #f9fafb;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .student-info h4 {
+            font-weight: 500;
+            color: #1f2937;
+        }
+
+        .student-info p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .attendance-options {
+            display: flex;
+            gap: 16px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 16px;
+            height: 16px;
+        }
+
+        .radio-option.present {
+            color: #10b981;
+        }
+
+        .radio-option.absent {
+            color: #ef4444;
+        }
+
+        .radio-option.late {
+            color: #f59e0b;
+        }
+
+        /* Badge */
+        .badge {
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-primary {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* Leave Request */
+        .leave-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .leave-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Utilities */
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-4 {
+            margin-bottom: 16px;
+        }
+
+        .mt-4 {
+            margin-top: 16px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="loginSection" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="m22 2-5 5"/>
+                        <path d="m17 7 5-5"/>
+                    </svg>
+                </div>
+                <h1 class="login-title">Class Attendance</h1>
+                <p class="login-subtitle">Sign in to your account</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Login as</label>
+                    <select id="role" class="form-select">
+                        <option value="teacher">Teacher</option>
+                        <option value="student">Student</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="password" class="form-input" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+            </form>
+     
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="m22 2-5 5"/>
+                        <path d="m17 7 5-5"/>
+                    </svg>
+                    <h1 class="header-title">Class Attendance</h1>
+                </div>
+                <div class="header-right">
+                    <span id="userRole" class="badge badge-primary">Teacher</span>
+                    <span id="userName" style="color: #374151;">Dr. Smith</span>
+                    <button id="logoutBtn" class="btn btn-outline">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16,17 21,12 16,7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Teacher Dashboard -->
+            <div id="teacherDashboard" class="hidden">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <h3>Total Classes</h3>
+                            <p id="totalClasses">2</p>
+                        </div>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <h3>Total Students</h3>
+                            <p id="totalStudents">5</p>
+                        </div>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <h3>Present Today</h3>
+                            <p id="presentToday">0</p>
+                        </div>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22,4 12,14.01 9,11.01"/>
+                        </svg>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <h3>Attendance Rate</h3>
+                            <p id="attendanceRate">0%</p>
+                        </div>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap;">
+                    <button id="createClassBtn" class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        Create Class
+                    </button>
+                    <button id="addStudentBtn" class="btn btn-outline">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        Add Student
+                    </button>
+                </div>
+
+                <!-- Mark Attendance Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Mark Attendance</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="grid-2 mb-4">
+                            <div class="form-group">
+                                <label class="form-label">Select Class</label>
+                                <select id="selectedClass" class="form-select">
+                                    <option value="">Choose a class</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Date</label>
+                                <input type="date" id="selectedDate" class="form-input">
+                            </div>
+                        </div>
+                        <div id="studentsList" class="attendance-list hidden">
+                            <h3 style="margin-bottom: 16px;">Student List</h3>
+                            <div id="studentsContainer"></div>
+                            <button id="saveAttendanceBtn" class="btn btn-primary mt-4" style="width: 100%;">Save Attendance</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leave Requests -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Leave Requests</h2>
+                    </div>
+                    <div class="card-content">
+                        <div id="leaveRequestsList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Dashboard -->
+            <div id="studentDashboard" class="hidden">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <h3>Total Classes</h3>
+                            <p id="studentTotalClasses">6</p>
+                        </div>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <h3>Classes Attended</h3>
+                            <p id="studentPresentCount">4</p>
+                        </div>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22,4 12,14.01 9,11.01"/>
+                        </svg>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <h3>Attendance Rate</h3>
+                            <p id="studentAttendanceRate">40%</p>
+                        </div>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Enhanced Progress Bar -->
+                <div class="card progress-container">
+                    <div class="progress-header">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="20" x2="18" y2="10"/>
+                                <line x1="12" y1="20" x2="12" y2="4"/>
+                                <line x1="6" y1="20" x2="6" y2="14"/>
+                            </svg>
+                            Attendance Progress
+                        </h3>
+                    </div>
+                    <div class="progress-content">
+                        <div class="progress-info">
+                            <span class="progress-label">Current Attendance</span>
+                            <span id="progressPercentage" class="progress-percentage poor">40%</span>
+                        </div>
+                        
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-bg">
+                                <div id="progressBarFill" class="progress-bar-fill poor" style="width: 40%;">
+                                    <div class="progress-shimmer"></div>
+                                </div>
+                            </div>
+                            <div class="progress-markers">
+                                <span>0%</span>
+                                <span id="marker60">60%</span>
+                                <span id="marker75">75%</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+                        
+                        <div id="progressStatus" class="progress-status poor">
+                            ⚠️ Needs improvement
+                        </div>
+                        
+                        <div id="detentionAlert" class="alert alert-danger">
+                            ⚠️ Detention Notice: Attendance below 60%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leave Request -->
+                <div class="card">
+                    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                        <h2 class="card-title">Request Leave</h2>
+                        <button id="newLeaveRequestBtn" class="btn btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            New Request
+                        </button>
+                    </div>
+                    <div class="card-content">
+                        <div id="studentLeaveRequests"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="createClassModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create New Class</h2>
+            </div>
+            <form id="createClassForm">
+                <div class="form-group">
+                    <label class="form-label">Class Name</label>
+                    <input type="text" id="newClassName" class="form-input" placeholder="e.g., Computer Science 101" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Subject</label>
+                    <input type="text" id="newClassSubject" class="form-input" placeholder="e.g., Introduction to Programming" required>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Create Class</button>
+                    <button type="button" id="cancelCreateClass" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="addStudentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New Student</h2>
+            </div>
+            <form id="addStudentForm">
+                <div class="form-group">
+                    <label class="form-label">Select Class</label>
+                    <select id="studentClassSelect" class="form-select" required>
+                        <option value="">Choose a class</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Student Name</label>
+                    <input type="text" id="newStudentName" class="form-input" placeholder="Enter student name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Roll Number</label>
+                    <input type="text" id="newStudentRoll" class="form-input" placeholder="Enter roll number" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="newStudentEmail" class="form-input" placeholder="Enter email address" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Course</label>
+                    <input type="text" id="newStudentCourse" class="form-input" placeholder="Enter course name" required>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Add Student</button>
+                    <button type="button" id="cancelAddStudent" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="leaveRequestModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Submit Leave Request</h2>
+            </div>
+            <form id="leaveRequestForm">
+                <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input type="date" id="leaveDate" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Reason</label>
+                    <input type="text" id="leaveReason" class="form-input" placeholder="Enter reason for leave" required>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Submit Request</button>
+                    <button type="button" id="cancelLeaveRequest" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let currentUser = null;
+        let classes = [];
+        let attendance = [];
+        let leaveRequests = [];
+        let attendanceData = {};
+
+        // Sample Data
+        function initSampleData() {
+            classes = [
+                {
+                    id: '1',
+                    name: 'Computer Science 101',
+                    subject: 'Introduction to Programming',
+                    students: [
+                        { id: '1', name: 'Murali', rollNumber: 'CS001', email: 'murali@email.com', course: 'Computer Science' },
+                        { id: '2', name: 'Revanth', rollNumber: 'CS002', email: 'revanth@email.com', course: 'Computer Science' },
+                        { id: '3', name: 'Roshan', rollNumber: 'CS003', email: 'roshan@email.com', course: 'Computer Science' },
+                    ],
+                    createdBy: 'teacher1'
+                },
+                {
+                    id: '2',
+                    name: 'Mathematics 201',
+                    subject: 'Calculus',
+                    students: [
+                        { id: '4', name: 'Manikanta', rollNumber: 'MT001', email: 'manikanta@email.com', course: 'Mathematics' },
+                        { id: '5', name: 'Sai', rollNumber: 'MT002', email: 'sai@email.com', course: 'Mathematics' },
+                    ],
+                    createdBy: 'teacher1'
+                }
+            ];
+
+            attendance = [
+                { id: '1', classId: '1', studentId: '1', date: '2024-01-15', status: 'present', markedBy: 'teacher1' },
+                { id: '2', classId: '1', studentId: '1', date: '2024-01-16', status: 'present', markedBy: 'teacher1' },
+                { id: '3', classId: '1', studentId: '1', date: '2024-01-17', status: 'absent', markedBy: 'teacher1' },
+                { id: '4', classId: '1', studentId: '1', date: '2024-01-18', status: 'present', markedBy: 'teacher1' },
+                { id: '5', classId: '1', studentId: '1', date: '2024-01-19', status: 'absent', markedBy: 'teacher1' },
+                { id: '6', classId: '1', studentId: '1', date: '2024-01-20', status: 'present', markedBy: 'teacher1' },
+                { id: '7', classId: '1', studentId: '2', date: '2024-01-15', status: 'absent', markedBy: 'teacher1' },
+                { id: '8', classId: '1', studentId: '3', date: '2024-01-15', status: 'late', markedBy: 'teacher1' },
+            ];
+
+            leaveRequests = [
+                { id: '1', studentId: '2', studentName: 'Jane Smith', date: '2024-01-16', reason: 'Medical appointment', status: 'pending' },
+                { id: '2', studentId: '4', studentName: 'Sarah Wilson', date: '2024-01-17', reason: 'Family emergency', status: 'approved' },
+            ];
+        }
+
+        // Helper Functions
+        function showToast(title, message) {
+            alert(title + ': ' + message);
+        }
+
+        function calculateCustomAttendancePercentage(studentId) {
+            const studentRecords = attendance.filter(record => record.studentId === studentId);
+            let percentage = 40; // Default starting percentage
+            
+            studentRecords.forEach(record => {
+                if (record.status === 'present') {
+                    percentage += 0.7;
+                } else if (record.status === 'absent') {
+                    percentage -= 0.3;
+                }
+            });
+            
+            return Math.max(0, Math.min(100, Math.round(percentage * 100) / 100));
+        }
+
+        function getAttendanceStats() {
+            if (currentUser?.role === 'teacher') {
+                const totalClasses = classes.length;
+                const totalStudents = classes.reduce((acc, cls) => acc + cls.students.length, 0);
+                const selectedDate = document.getElementById('selectedDate').value;
+                const todayAttendance = attendance.filter(record => record.date === selectedDate);
+                const presentToday = todayAttendance.filter(record => record.status === 'present').length;
+                const attendanceRate = todayAttendance.length > 0 ? Math.round((presentToday / todayAttendance.length) * 100) : 0;
+
+                return { 
+                    totalClasses, 
+                    totalStudents, 
+                    presentToday, 
+                    attendanceRate,
+                    attendancePercentage: attendanceRate
+                };
+            } else {
+                const studentRecords = attendance.filter(record => record.studentId === currentUser?.id);
+                const totalClasses = studentRecords.length;
+                const presentCount = studentRecords.filter(record => record.status === 'present').length;
+                const customPercentage = calculateCustomAttendancePercentage(currentUser?.id || '');
+
+                return { 
+                    totalClasses, 
+                    presentCount, 
+                    attendancePercentage: customPercentage
+                };
+            }
+        }
+
+        function updateProgress(percentage) {
+            const progressPercentage = document.getElementById('progressPercentage');
+            const progressBarFill = document.getElementById('progressBarFill');
+            const progressStatus = document.getElementById('progressStatus');
+            const detentionAlert = document.getElementById('detentionAlert');
+            const marker60 = document.getElementById('marker60');
+            const marker75 = document.getElementById('marker75');
+
+            // Update percentage display
+            progressPercentage.textContent = percentage + '%';
+            
+            // Update progress bar width
+            progressBarFill.style.width = Math.min(percentage, 100) + '%';
+            
+            // Update colors and classes based on percentage
+            const elements = [progressPercentage, progressBarFill, progressStatus];
+            elements.forEach(el => {
+                el.classList.remove('excellent', 'good', 'poor');
+                if (percentage >= 75) {
+                    el.classList.add('excellent');
+                } else if (percentage >= 60) {
+                    el.classList.add('good');
+                } else {
+                    el.classList.add('poor');
+                }
+            });
+
+            // Update status message
+            if (percentage >= 75) {
+                progressStatus.textContent = '🎉 Excellent attendance!';
+            } else if (percentage >= 60) {
+                progressStatus.textContent = '📈 Good progress, keep it up!';
+            } else {
+                progressStatus.textContent = '⚠️ Needs improvement';
+            }
+
+            // Update markers
+            marker60.classList.toggle('active', percentage >= 60);
+            marker75.classList.toggle('active', percentage >= 75);
+
+            // Show/hide detention alert
+            detentionAlert.style.display = percentage < 60 ? 'block' : 'none';
+        }
+
+        // Login Functions
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+
+            if (email && password) {
+                currentUser = {
+                    id: role === 'teacher' ? 'teacher1' : '1',
+                    name: role === 'teacher' ? 'Dr. Smith' : 'John Doe',
+                    role: role,
+                    email: email
+                };
+
+                document.getElementById('loginSection').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                
+                document.getElementById('userRole').textContent = role === 'teacher' ? 'Teacher' : 'Student';
+                document.getElementById('userName').textContent = currentUser.name;
+
+                if (role === 'teacher') {
+                    document.getElementById('teacherDashboard').classList.remove('hidden');
+                    document.getElementById('studentDashboard').classList.add('hidden');
+                    updateTeacherStats();
+                    loadClassOptions();
+                } else {
+                    document.getElementById('studentDashboard').classList.remove('hidden');
+                    document.getElementById('teacherDashboard').classList.add('hidden');
+                    updateStudentStats();
+                }
+
+                showToast('Login successful!', `Welcome back, ${currentUser.name}`);
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            currentUser = null;
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('teacherDashboard').classList.add('hidden');
+            document.getElementById('studentDashboard').classList.add('hidden');
+            
+            // Reset form
+            document.getElementById('loginForm').reset();
+            showToast('Logged out successfully', '');
+        });
+
+        // Teacher Functions
+        function updateTeacherStats() {
+            const stats = getAttendanceStats();
+            document.getElementById('totalClasses').textContent = stats.totalClasses;
+            document.getElementById('totalStudents').textContent = stats.totalStudents;
+            document.getElementById('presentToday').textContent = stats.presentToday;
+            document.getElementById('attendanceRate').textContent = stats.attendanceRate + '%';
+        }
+
+        function loadClassOptions() {
+            const selectedClassDropdown = document.getElementById('selectedClass');
+            const studentClassSelect = document.getElementById('studentClassSelect');
+            
+            selectedClassDropdown.innerHTML = '<option value="">Choose a class</option>';
+            studentClassSelect.innerHTML = '<option value="">Choose a class</option>';
+            
+            classes.forEach(cls => {
+                const option1 = new Option(cls.name, cls.id);
+                const option2 = new Option(cls.name, cls.id);
+                selectedClassDropdown.add(option1);
+                studentClassSelect.add(option2);
+            });
+        }
+
+        function loadStudentsForAttendance() {
+            const selectedClassId = document.getElementById('selectedClass').value;
+            const studentsContainer = document.getElementById('studentsContainer');
+            const studentsList = document.getElementById('studentsList');
+
+            if (!selectedClassId) {
+                studentsList.classList.add('hidden');
+                return;
+            }
+
+            const selectedClass = classes.find(cls => cls.id === selectedClassId);
+            if (!selectedClass) return;
+
+            studentsContainer.innerHTML = '';
+            studentsList.classList.remove('hidden');
+
+            selectedClass.students.forEach(student => {
+                const studentDiv = document.createElement('div');
+                studentDiv.className = 'student-item';
+                studentDiv.innerHTML = `
+                    <div class="student-info">
+                        <h4>${student.name}</h4>
+                        <p>Roll: ${student.rollNumber}</p>
+                    </div>
+                    <div class="attendance-options">
+                        <label class="radio-option present">
+                            <input type="radio" name="attendance-${student.id}" value="present" 
+                                   onchange="setAttendance('${student.id}', 'present')">
+                            <span>Present</span>
+                        </label>
+                        <label class="radio-option absent">
+                            <input type="radio" name="attendance-${student.id}" value="absent" 
+                                   onchange="setAttendance('${student.id}', 'absent')">
+                            <span>Absent</span>
+                        </label>
+                        <label class="radio-option late">
+                            <input type="radio" name="attendance-${student.id}" value="late" 
+                                   onchange="setAttendance('${student.id}', 'late')">
+                            <span>Late</span>
+                        </label>
+                    </div>
+                `;
+                studentsContainer.appendChild(studentDiv);
+            });
+        }
+
+        function setAttendance(studentId, status) {
+            attendanceData[studentId] = status;
+        }
+
+        function markAttendance() {
+            const selectedClassId = document.getElementById('selectedClass').value;
+            const selectedDate = document.getElementById('selectedDate').value;
+            const selectedClass = classes.find(cls => cls.id === selectedClassId);
+            
+            if (!selectedClass) return;
+
+            const newAttendanceRecords = selectedClass.students.map(student => ({
+                id: `${selectedClassId}-${student.id}-${selectedDate}`,
+                classId: selectedClassId,
+                studentId: student.id,
+                date: selectedDate,
+                status: attendanceData[student.id] || 'absent',
+                markedBy: currentUser.id
+            }));
+
+            // Remove existing records for this class and date
+            attendance = attendance.filter(
+                record => !(record.classId === selectedClassId && record.date === selectedDate)
+            );
+
+            attendance.push(...newAttendanceRecords);
+            updateTeacherStats();
+            showToast('Attendance marked successfully!', `Attendance for ${selectedDate} has been saved`);
+        }
+
+        function loadLeaveRequests() {
+            const container = document.getElementById('leaveRequestsList');
+            const pendingRequests = leaveRequests.filter(req => req.status === 'pending');
+
+            if (pendingRequests.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #6b7280; padding: 16px;">No pending leave requests</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            pendingRequests.forEach(request => {
+                const requestDiv = document.createElement('div');
+                requestDiv.className = 'leave-item';
+                requestDiv.innerHTML = `
+                    <div>
+                        <p style="font-weight: 500;">${request.studentName}</p>
+                        <p style="font-size: 14px; color: #6b7280;">Date: ${request.date}</p>
+                        <p style="font-size: 14px; color: #6b7280;">Reason: ${request.reason}</p>
+                    </div>
+                    <div class="leave-actions">
+                        <button class="btn btn-success" onclick="handleLeaveRequest('${request.id}', 'approved')">Approve</button>
+                        <button class="btn btn-danger" onclick="handleLeaveRequest('${request.id}', 'rejected')">Reject</button>
+                    </div>
+                `;
+                container.appendChild(requestDiv);
+            });
+        }
+
+        function handleLeaveRequest(requestId, status) {
+            leaveRequests = leaveRequests.map(req => 
+                req.id === requestId ? { ...req, status } : req
+            );
+            loadLeaveRequests();
+            showToast(`Leave request ${status}!`, `The request has been ${status}`);
+        }
+
+        // Student Functions
+        function updateStudentStats() {
+            const stats = getAttendanceStats();
+            document.getElementById('studentTotalClasses').textContent = stats.totalClasses;
+            document.getElementById('studentPresentCount').textContent = stats.presentCount;
+            document.getElementById('studentAttendanceRate').textContent = stats.attendancePercentage + '%';
+            
+            updateProgress(stats.attendancePercentage);
+            loadStudentLeaveRequests();
+        }
+
+        function loadStudentLeaveRequests() {
+            const container = document.getElementById('studentLeaveRequests');
+            const studentRequests = leaveRequests.filter(req => req.studentId === currentUser.id);
+
+            if (studentRequests.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #6b7280; padding: 16px;">No leave requests</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            studentRequests.forEach(request => {
+                const requestDiv = document.createElement('div');
+                requestDiv.className = 'student-item';
+                requestDiv.innerHTML = `
+                    <div>
+                        <p style="font-size: 14px; color: #6b7280;">Date: ${request.date}</p>
+                        <p style="font-size: 14px; color: #6b7280;">Reason: ${request.reason}</p>
+                    </div>
+                    <span class="badge ${request.status === 'approved' ? 'badge-success' : request.status === 'rejected' ? 'badge-danger' : 'badge-warning'}">
+                        ${request.status}
+                    </span>
+                `;
+                container.appendChild(requestDiv);
+            });
+        }
+
+        // Modal Functions
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('show');
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        // Event Listeners
+        document.getElementById('createClassBtn').addEventListener('click', () => showModal('createClassModal'));
+        document.getElementById('addStudentBtn').addEventListener('click', () => showModal('addStudentModal'));
+        document.getElementById('newLeaveRequestBtn').addEventListener('click', () => showModal('leaveRequestModal'));
+
+        document.getElementById('cancelCreateClass').addEventListener('click', () => hideModal('createClassModal'));
+        document.getElementById('cancelAddStudent').addEventListener('click', () => hideModal('addStudentModal'));
+        document.getElementById('cancelLeaveRequest').addEventListener('click', () => hideModal('leaveRequestModal'));
+
+        document.getElementById('selectedClass').addEventListener('change', loadStudentsForAttendance);
+        document.getElementById('saveAttendanceBtn').addEventListener('click', markAttendance);
+
+        // Form Submissions
+        document.getElementById('createClassForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('newClassName').value;
+            const subject = document.getElementById('newClassSubject').value;
+
+            if (name && subject) {
+                const newClass = {
+                    id: Date.now().toString(),
+                    name: name,
+                    subject: subject,
+                    students: [],
+                    createdBy: currentUser.id
+                };
+                classes.push(newClass);
+                loadClassOptions();
+                updateTeacherStats();
+                hideModal('createClassModal');
+                this.reset();
+                showToast('Class created successfully!', `${name} has been added`);
+            }
+        });
+
+        document.getElementById('addStudentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const classId = document.getElementById('studentClassSelect').value;
+            const name = document.getElementById('newStudentName').value;
+            const rollNumber = document.getElementById('newStudentRoll').value;
+            const email = document.getElementById('newStudentEmail').value;
+            const course = document.getElementById('newStudentCourse').value;
+
+            if (classId && name && rollNumber) {
+                const student = {
+                    id: Date.now().toString(),
+                    name: name,
+                    rollNumber: rollNumber,
+                    email: email,
+                    course: course
+                };
+                
+                classes = classes.map(cls => 
+                    cls.id === classId 
+                        ? { ...cls, students: [...cls.students, student] }
+                        : cls
+                );
+                
+                updateTeacherStats();
+                hideModal('addStudentModal');
+                this.reset();
+                showToast('Student added successfully!', `${name} has been enrolled`);
+            }
+        });
+
+        document.getElementById('leaveRequestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const date = document.getElementById('leaveDate').value;
+            const reason = document.getElementById('leaveReason').value;
+
+            if (date && reason) {
+                const request = {
+                    id: Date.now().toString(),
+                    studentId: currentUser.id,
+                    studentName: currentUser.name,
+                    date: date,
+                    reason: reason,
+                    status: 'pending'
+                };
+                leaveRequests.push(request);
+                loadStudentLeaveRequests();
+                hideModal('leaveRequestModal');
+                this.reset();
+                showToast('Leave request submitted!', 'Your request has been sent for approval');
+            }
+        });
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('show');
+                }
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initSampleData();
+            // Set default date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('selectedDate').value = today;
+        });
+    </script>
+</body>
+</html>
